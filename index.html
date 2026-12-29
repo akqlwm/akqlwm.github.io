@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <title>작은 작업실 무료 도구 모음 — Hagyun Kim</title>
+  <meta name="description" content="로그인이나 설치 없이 브라우저에서 바로 쓰는 자영업 매장 도구와 웹페이지 점검 도구 모음입니다.">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --ink: #141414;
+      --accent: #C83E2B;
+    }
+    * {
+      box-sizing: border-box;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: -0.025em;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px 88px;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 24px 0 20px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .mark {
+      width: 14px;
+      height: 14px;
+      background: var(--accent);
+      display: inline-block;
+      flex: none;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      border: 1.5px solid var(--ink);
+      background: var(--bg);
+    }
+    .lang-toggle button {
+      min-width: 48px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+    .lang-toggle button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(28px, 5vw, 44px);
+      line-height: 1.22;
+      letter-spacing: -0.04em;
+      font-weight: 800;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      font-size: 16px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .stats span {
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+    }
+    section.group {
+      padding: 44px 0 0;
+    }
+    .group-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 0;
+    }
+    .group-head h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .group-head .count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .item {
+      border-bottom: 1px solid rgba(20, 20, 20, 0.22);
+    }
+    .item a {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 20px;
+      align-items: center;
+      padding: 22px 0;
+      color: inherit;
+      text-decoration: none;
+      min-height: 44px;
+    }
+    .item a:hover .title {
+      color: var(--accent);
+    }
+    .item a:hover .go {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg);
+    }
+    .meta {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.3;
+      letter-spacing: -0.03em;
+    }
+    .desc {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .go {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1.5px solid var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 2px solid var(--ink);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contact-text {
+      font-size: 14px;
+      max-width: 460px;
+    }
+    .mail-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .mail-btn:hover {
+      background: var(--accent);
+    }
+    [data-lang="en"] {
+      display: none;
+    }
+    html[lang="en"] [data-lang="ko"] {
+      display: none;
+    }
+    html[lang="en"] [data-lang="en"] {
+      display: block;
+    }
+    html[lang="en"] span[data-lang="en"] {
+      display: inline;
+    }
+    html[lang="en"] a[data-lang="en"] {
+      display: inline-flex;
+    }
+    @media (max-width: 600px) {
+      .wrap {
+        padding: 0 16px 64px;
+      }
+      .hero {
+        padding: 32px 0 28px;
+      }
+      .item a {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 20px 0;
+      }
+      .go {
+        width: fit-content;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <span data-lang="ko">작은 작업실 도구함</span>
+        <span data-lang="en">Hagyun Kim Tools</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="btn-ko" aria-pressed="true">KR</button>
+        <button type="button" id="btn-en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div data-lang="ko">
+          <h1>가입 없이 브라우저에서<br>바로 여는 무료 도구.</h1>
+          <p>입력한 내용은 서버로 보내지 않고 지금 보고 있는 기기에서만 계산합니다. 필요한 도구를 골라 바로 써 보세요.</p>
+          <div class="stats">
+            <span>무료 웹 도구 6종</span>
+            <span>로그인 불필요</span>
+            <span>브라우저 로컬 계산</span>
+          </div>
+        </div>
+        <div data-lang="en">
+          <h1>Free browser tools,<br>ready without sign-up.</h1>
+          <p>Everything runs locally inside your browser with zero account setup. Pick a tool and try it right away.</p>
+          <div class="stats">
+            <span>6 Free Web Tools</span>
+            <span>No Login Required</span>
+            <span>Runs Locally</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="group" aria-labelledby="g-shop">
+        <div class="group-head">
+          <h2 id="g-shop">
+            <span data-lang="ko">매장 및 소상공인 도구</span>
+            <span data-lang="en">Small Shop Tools</span>
+          </h2>
+          <span class="count">02</span>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <a href="https://akqlwm.github.io/maejang-print/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">플리마켓 / 팝업 / 디저트 매장</span>
+                  <span data-lang="en">Flea Market / Pop-up / Bakery</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">매장 인쇄실 — 가격표와 포장 라벨 만들기</span>
+                  <span data-lang="en">Maejang Print — Price Tag &amp; Label Sheet</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">품목 3개를 적으면 미니 가격표와 포장 라벨을 A4 한 장으로 바로 인쇄하거나 PDF로 저장합니다.</span>
+                  <span data-lang="en">Enter up to 3 items to preview and print clean A4 mini price tags and packaging labels.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+          <li class="item">
+            <a href="https://akqlwm.github.io/maejang-ilji/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">자영업자 반복 업무 점검</span>
+                  <span data-lang="en">Shop Workflow Audit</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">매장일지 — 절감 시간 계산 및 리뷰 답변 체험</span>
+                  <span data-lang="en">Maejang Ilji — Time-Saved &amp; Review Reply Demo</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">하루 반복 건수와 소요 시간을 넣으면 월 절감 시간을 계산하고, 매장 리뷰 답변 초안을 바로 만들어 봅니다.</span>
+                  <span data-lang="en">Estimate monthly hours saved from daily shop tasks and test a local customer review reply draft.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="group" aria-labelledby="g-web">
+        <div class="group-head">
+          <h2 id="g-web">
+            <span data-lang="ko">웹페이지 및 AI 검색 점검 도구</span>
+            <span data-lang="en">Web &amp; AI Search Checkers</span>
+          </h2>
+          <span class="count">04</span>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <a href="https://akqlwm.github.io/geo-self-check/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">AI 검색 노출 점검 (국문/영문)</span>
+                  <span data-lang="en">AI Search Readiness (KR/EN)</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">AI 검색 준비 점검기 (GEO Self Check)</span>
+                  <span data-lang="en">GEO Self Check — AI Search Readiness</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">페이지 HTML과 robots.txt를 붙여 넣으면 AI 검색 크롤러가 읽기 쉬운 구조인지 점수와 우선 수정 3가지를 알려 줍니다.</span>
+                  <span data-lang="en">Paste HTML and robots.txt locally to check AI crawler readability and see your top 3 fixes.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+          <li class="item">
+            <a href="https://akqlwm.github.io/page-launch-checklist/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">사이트 공개 전 점검</span>
+                  <span data-lang="en">Pre-Launch QA</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">웹페이지 출시 전 12항목 점검표</span>
+                  <span data-lang="en">12-Item Page Launch Checklist</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">정적 웹사이트나 소개 페이지를 올리기 전에 제목, 모바일 화면, 링크, 공유 미리보기 12가지를 빠르게 확인합니다.</span>
+                  <span data-lang="en">Walk through 12 essential static-page checks covering metadata, mobile layout, and links before publishing.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+          <li class="item">
+            <a href="https://akqlwm.github.io/patchcheck/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">정적 사이트 배포 검사</span>
+                  <span data-lang="en">Static Site Lint</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">PatchCheck — 정적 사이트 배포 전 점검</span>
+                  <span data-lang="en">PatchCheck — Pre-Deploy Static Site Check</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">배포 직전 놓치기 쉬운 깨진 경로, 누락된 메타 태그, 기본 보안 헤더 항목을 한눈에 확인합니다.</span>
+                  <span data-lang="en">Spot broken paths, missing metadata, and basic static-site deployment mistakes before shipping.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+          <li class="item">
+            <a href="https://akqlwm.github.io/plain-page-kit/" target="_blank" rel="noopener">
+              <div>
+                <div class="meta">
+                  <span data-lang="ko">국문/영문 소개 페이지 템플릿</span>
+                  <span data-lang="en">Bilingual Static Landing Kit</span>
+                </div>
+                <h3 class="title">
+                  <span data-lang="ko">Plain Page Kit — 가벼운 소개 페이지 구성</span>
+                  <span data-lang="en">Plain Page Kit — Clean Bilingual Page Kit</span>
+                </h3>
+                <p class="desc">
+                  <span data-lang="ko">복잡한 빌드 도구 없이 HTML 한 파일로 빠르게 여는 국문과 영문 소개 페이지 구성을 직접 살펴봅니다.</span>
+                  <span data-lang="en">Preview a clean, zero-dependency bilingual static page structure designed for fast loading.</span>
+                </p>
+              </div>
+              <span class="go">
+                <span data-lang="ko">열기 →</span>
+                <span data-lang="en">Open →</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <div class="contact-text">
+        <div data-lang="ko"><strong>도구 문의 및 맞춤 제작</strong><br>필요한 시트나 매장 자동화 도구가 있으면 편하게 메일로 알려 주세요.</div>
+        <div data-lang="en"><strong>Questions &amp; Custom Tools</strong><br>Reach out by email for tool inquiries or full template packs.</div>
+      </div>
+      <a class="mail-btn" href="mailto:elzpal09@gmail.com">
+        <span data-lang="ko">이메일 문의 (elzpal09@gmail.com)</span>
+        <span data-lang="en">Email: elzpal09@gmail.com</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var btnKo = document.getElementById('btn-ko');
+      var btnEn = document.getElementById('btn-en');
+
+      function setLang(lang) {
+        var isEn = lang === 'en';
+        html.lang = isEn ? 'en' : 'ko';
+        btnKo.setAttribute('aria-pressed', String(!isEn));
+        btnEn.setAttribute('aria-pressed', String(isEn));
+        document.title = isEn
+          ? 'Free Browser Tools — Hagyun Kim'
+          : '작은 작업실 무료 도구 모음 — Hagyun Kim';
+      }
+
+      btnKo.addEventListener('click', function () { setLang('ko'); });
+      btnEn.addEventListener('click', function () { setLang('en'); });
+
+      if (location.search.indexOf('lang=en') !== -1 || (navigator.language && navigator.language.toLowerCase().indexOf('ko') !== 0 && location.search.indexOf('lang=ko') === -1)) {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>
